@@ -1,451 +1,262 @@
 # LABORATORIO 3
-# Enlaces Internacionales de Internet en Bolivia
+# ENLACES INTERNACIONALES DE INTERNET EN BOLIVIA
 
 **Asignatura:** ETN-1011 — Sistemas de Comunicación II  
 **Carrera:** Ingeniería Electrónica  
 **Universidad:** Universidad Mayor de San Andrés (UMSA)  
 **Estudiante:** Juan L. Ortiz Aliaga  
-**Gestión:** 2026
+**Lugar:** La Paz, Bolivia  
+**Fecha:** Diciembre de 2026
 
 ---
 
-## 1. Introducción
+# 1. INTRODUCCIÓN
 
-Internet es una infraestructura global formada por redes interconectadas que permiten el intercambio de información entre usuarios, instituciones y empresas. La conectividad internacional de Bolivia depende de enlaces terrestres, cables submarinos, operadores de telecomunicaciones y acuerdos de interconexión entre sistemas autónomos.
+Internet está formado por redes interconectadas que permiten el intercambio de información a escala mundial. Su funcionamiento depende de infraestructura física, sistemas autónomos (ASN), protocolos de enrutamiento como BGP y mecanismos de distribución de contenido.
 
-En este laboratorio se estudian los principales elementos que intervienen en la conectividad internacional de Internet en Bolivia. Se identifican infraestructuras de transporte, sistemas autónomos (ASN), relaciones de enrutamiento BGP, registros DNS y parámetros de latencia.
+En este laboratorio se analiza la conectividad internacional de Bolivia, se identifican operadores y sus relaciones de interconexión, se realizan consultas DNS y pruebas de conectividad, y se investiga la presencia de plataformas digitales y proveedores CDN.
 
-También se analiza la participación de redes de distribución de contenido (CDN), que permiten acercar determinados servicios y contenidos a los usuarios finales.
+# 2. OBJETIVOS
 
-## 2. Objetivos
+## 2.1. Objetivo general
 
-### 2.1. Objetivo general
+Analizar la infraestructura de conectividad internacional de Internet en Bolivia mediante herramientas de consulta de redes, enrutamiento, DNS y distribución de contenido.
 
-Analizar la infraestructura de conectividad internacional de Internet en Bolivia mediante la identificación de enlaces, sistemas autónomos, relaciones BGP, consultas DNS y mediciones de latencia.
+## 2.2. Objetivos específicos
 
-### 2.2. Objetivos específicos
+- Identificar enlaces terrestres y cables submarinos relacionados con Bolivia.
+- Reconocer ASN de operadores nacionales y plataformas digitales.
+- Analizar relaciones BGP y puntos de intercambio de tráfico.
+- Realizar consultas DNS y pruebas de ping.
+- Investigar la presencia de CDN y plataformas digitales en Bolivia.
 
-- Identificar enlaces terrestres y cables submarinos relacionados con la conectividad internacional de Bolivia.
-- Reconocer los sistemas autónomos de operadores bolivianos y redes de contenido.
-- Examinar relaciones de tránsito y peering mediante información pública de BGP y PeeringDB.
-- Consultar registros DNS de dominios bolivianos y analizar sus respuestas.
-- Medir la latencia y pérdida de paquetes mediante herramientas de diagnóstico de red.
-- Investigar la presencia de redes CDN y su relación con los proveedores de Internet.
+# 3. DESARROLLO DEL LABORATORIO
 
-## 3. Desarrollo del laboratorio
+## 3.1. EJERCICIO 1 — Infraestructura de conectividad internacional
 
-# Ejercicio 1. Infraestructura internacional de Internet en Bolivia
+Mediante el mapa de infraestructura de la ATT se identificaron dos recorridos terrestres:
 
-### 3.1. Identificación de enlaces terrestres
-
-Mediante la observación del mapa de infraestructura de telecomunicaciones se identificaron dos segmentos terrestres relacionados con la conectividad internacional de Bolivia.
-
-| N.º | Recorrido terrestre observado |
+| N.º | Recorrido observado |
 |---|---|
 | 1 | Puerto Suárez – Santa Cruz – Cochabamba – La Paz – Desaguadero |
 | 2 | Tambo Quemado – La Paz – Oruro – Potosí – Tarija – Yacuiba |
 
-Estos recorridos permiten reconocer conexiones terrestres que enlazan diferentes regiones del país con puntos fronterizos y posibles conexiones hacia redes internacionales.
+También se identificaron dos sistemas de cables submarinos:
 
-### 3.2. Identificación de cables submarinos
-
-Se identificaron dos sistemas de cable submarino relevantes para la conectividad regional:
-
-| Cable submarino | Océano | Punto de llegada identificado |
+| Cable submarino | Océano | Punto de conexión |
 |---|---|---|
-| PAN-AM (Pan American) | Pacífico | Arica, Chile |
+| PAN-AM | Pacífico | Arica, Chile |
 | MONET | Atlántico | Santos, Brasil |
 
-Los cables submarinos constituyen una parte fundamental de la infraestructura internacional de Internet, ya que transportan grandes volúmenes de información entre países y continentes.
+**Análisis:** Bolivia depende de enlaces terrestres hacia países vecinos para acceder a infraestructuras internacionales y sistemas de cables submarinos. El mapa permite identificar recorridos, pero no demuestra la propiedad, capacidad o utilización de cada enlace por un operador específico.
 
-### 3.3. Análisis
+## 3.2. EJERCICIO 2 — Identificación de sistemas autónomos (ASN)
 
-Bolivia no posee salida directa al mar, por lo que depende de infraestructura terrestre y de conexiones internacionales a través de países vecinos para acceder a los sistemas de cable submarino.
+Un sistema autónomo (AS) es un conjunto de redes IP administradas bajo una política de enrutamiento común. Cada uno se identifica mediante un ASN.
 
-Los mapas permiten identificar recorridos y puntos de conexión, pero no demuestran por sí solos la propiedad de la infraestructura, su capacidad disponible, el operador que la utiliza ni el recorrido exacto de los paquetes de Internet.
+**Operadores nacionales:**
 
-# Ejercicio 2. Sistemas autónomos (ASN)
-
-### 3.4. Identificación de sistemas autónomos
-
-Un sistema autónomo (AS) es un conjunto de redes IP administradas por una organización que utiliza una política de enrutamiento común. Cada sistema autónomo se identifica mediante un número denominado ASN (Autonomous System Number).
-
-Se identificaron los siguientes sistemas autónomos:
-
-| Organización o servicio | ASN |
+| Organización | ASN |
 |---|---:|
-| ENTEL Bolivia | AS6568 |
-| AXS Bolivia | AS26210 |
+| ENTEL | AS6568 |
+| AXS | AS26210 |
 | COMTECO | AS27839 |
 | COTAS | AS25620 |
-| TIGO Bolivia | AS27882 |
+| TIGO | AS27882 |
+
+**Plataformas digitales:**
+
+| Organización | ASN |
+|---|---:|
 | Google / YouTube | AS15169 |
 | Netflix | AS2906 |
 | Meta / Facebook | AS32934 |
 | TikTok / ByteDance | AS396986 |
 
-### 3.5. Consulta de información en LACNIC RDAP
-
-Se consultó información de los sistemas autónomos de ENTEL y AXS mediante el servicio RDAP de LACNIC.
+**Información consultada en LACNIC RDAP:**
 
 | Campo | ENTEL | AXS |
 |---|---|---|
 | ASN | AS6568 | AS26210 |
-| Tipo de asignación | Directa | Directa |
+| Tipo de asignación | Direct allocation | Direct allocation |
 | Fecha de registro | 28/05/1996 | 25/07/2002 |
 | Última modificación | 11/08/2016 | 27/07/2021 |
-| Representante o titular registrado | Entel S.A. – Entelnet | Edgar del Carpio Oporto |
 
-### 3.6. Identificación de posibles proveedores de tránsito
+**Análisis:** Los ASN permiten identificar las redes autónomas que participan en el enrutamiento global. LACNIC proporciona información sobre el registro y la administración de estos recursos.
 
-En la información de vecinos BGP de ENTEL se identificaron los siguientes sistemas autónomos:
+## 3.3. EJERCICIO 3 — Análisis de relaciones BGP e interconexión
 
-| ASN | Organización identificada |
-|---|---|
-| AS6762 | Telecom Italia Sparkle |
-| AS3356 | Lumen Technologies (Level 3) |
-| AS12956 | Telxius |
-| AS266757 | Satelital Telecomunicaciones S.A.C. |
+Se seleccionó ENTEL (AS6568) para analizar sus vecinos BGP mediante BGP.Tools.
 
-Estos sistemas autónomos aparecen en la información pública de relaciones de red de ENTEL. Su presencia permite identificar posibles relaciones de conectividad, aunque no demuestra por sí sola los contratos comerciales ni las condiciones del servicio.
+| Parámetro | Resultado |
+|---|---:|
+| Peers | 52 |
+| Upstreams | 4 |
+| Downstreams | 20 |
+| Cone | 31 |
 
-# Ejercicio 3. Relaciones BGP y Peering
+Entre los sistemas autónomos observados se encontraron:
 
-### 3.7. Consulta de vecinos BGP de ENTEL
+- AS6762 — Telecom Italia Sparkle.
+- AS3356 — Lumen (Level 3).
+- AS12956 — Telxius.
+- AS266757 — Satelital Telecomunicaciones.
+- AS267685 — Sirio Telecomunicaciones.
 
-Se consultó el sistema autónomo AS6568 en BGP.Tools para identificar sus relaciones con otras redes.
+**Relaciones seleccionadas:**
 
-La información consultada mostró:
+| ASN | Organización | Relación probable |
+|---|---|---|
+| AS3356 | Lumen (Level 3) | Tránsito |
+| AS267685 | Sirio Telecomunicaciones | Peering |
 
-- Peers: 52.
-- Upstreams: 4.
-- Downstreams: 20.
-- Cone: 31.
+La clasificación se basa en las relaciones observadas públicamente y no confirma contratos comerciales.
 
-Se identificaron dos relaciones de interés:
+### Consulta en PeeringDB
 
-| Sistema autónomo | Organización | Relación identificada | Clasificación |
-|---|---|---|---|
-| AS6568 – AS3356 | ENTEL – Lumen | Vecino identificado en la información de tránsito y AS_PATH | Tránsito probable |
-| AS6568 – AS267685 | ENTEL – SIRIO TELECOMUNICACIONES S.R.L. | Aparece en la sección Peers de ENTEL | Peering probable |
-
-La clasificación se realiza con base en la información pública observada y no representa una confirmación contractual.
-
-### 3.8. Consulta de PeeringDB
-
-Se consultó la información pública de ENTEL y Google en PeeringDB.
-
-**ENTEL — AS6568**
-
-- Política general de peering: Selective.
-- Requisito de múltiples ubicaciones: No.
-- Requisito de relación de tráfico: Sí.
-- Requisito de contrato: Private only.
-- Presencia de peering público identificada en PIT Bolivia, PIT Peru Lima y Equinix São Paulo.
-
-**Google — AS15169**
-
-- Política general de peering: Selective.
-- Requisito de múltiples ubicaciones: Preferred.
-- Requisito de relación de tráfico: No.
-- Requisito de contrato: No necesario.
-- Presencia identificada en Equinix São Paulo e IX.br São Paulo.
-
-La información muestra que ENTEL y Google declaran presencia en puntos de intercambio de tráfico. Sin embargo, compartir un mismo IXP no demuestra necesariamente que exista una sesión BGP activa entre ambos sistemas autónomos.
-
-### 3.9. Consulta de RIPEstat
-
-Se seleccionó el prefijo IPv4:
-
-`166.114.16.0/20`
-
-Información observada:
+La información de ENTEL presentó los siguientes datos:
 
 | Parámetro | Resultado |
 |---|---|
-| Prefijo | 166.114.16.0/20 |
+| Organización | Entel S.A. – EntelNet |
+| ASN | AS6568 |
+| Tráfico declarado | 1–5 Tbps |
+| Política general | Selective |
+| Protocolos | IPv4 e IPv6 |
+
+**Puntos de intercambio identificados:**
+
+| IXP | Ubicación | Capacidad declarada |
+|---|---|---:|
+| Equinix São Paulo | Brasil | 100 Gbps |
+| PIT Peru Lima | Perú | 200 Gbps |
+| PIT Bolivia | Bolivia | 20 Gbps |
+
+La presencia de ENTEL y Google en puntos de intercambio no demuestra necesariamente una sesión BGP directa entre ambos.
+
+### Consulta en RIPEstat
+
+Se analizó el prefijo `166.114.16.0/20`.
+
+| Parámetro | Resultado |
+|---|---|
 | ASN de origen | AS6568 |
-| Organización | Empresa Nacional de Telecomunicaciones S.A. |
+| Organización | ENTEL |
 | RIR | LACNIC |
-| País registrado | Bolivia (BO) |
+| País | Bolivia |
 | Estado | ALLOCATED |
-| Fecha de registro | 14/12/1993 |
-| Visibilidad observada | 100 % de 322 RIS full peers |
+| Visibilidad | 100 % de 322 RIS full peers |
 
-El prefijo aparece anunciado por AS6568, correspondiente a ENTEL Bolivia.
-
-### 3.10. Análisis del AS_PATH mediante BGPlay
-
-Mediante BGPlay de RIPEstat se identificó la siguiente secuencia:
+En BGPlay se observó el siguiente AS_PATH:
 
 `216285 8280 3356 6568`
 
-Esta secuencia corresponde al AS_PATH observado para el anuncio del prefijo `166.114.16.0/20`.
+La secuencia muestra la propagación de una ruta BGP hacia el sistema autónomo de origen AS6568. No representa necesariamente el recorrido físico de los paquetes.
 
-La secuencia muestra los sistemas autónomos por los que se propaga el anuncio BGP hasta llegar a su origen, AS6568, correspondiente a ENTEL Bolivia. Entre los ASN observados se encuentra AS3356, perteneciente a Lumen Technologies (Level 3).
+**Conclusión:** Las herramientas permitieron identificar relaciones BGP, políticas de peering, puntos de intercambio y prefijos anunciados por ENTEL.
 
-El AS_PATH representa la ruta de propagación del anuncio BGP y no necesariamente el recorrido físico que siguen los paquetes de datos.
+## 3.4. EJERCICIO 4 — Consultas DNS y pruebas de conectividad
 
-### 3.11. Observación sobre las relaciones BGP
-
-La identificación de vecinos BGP permite reconocer relaciones de enrutamiento entre sistemas autónomos. Sin embargo, estos datos no permiten confirmar directamente contratos comerciales, propiedad de enlaces físicos ni la ruta exacta seguida por el tráfico.
-
-# Ejercicio 4. DNS y mediciones de latencia
-
-### 3.12. Metodología
-
-Se realizaron consultas DNS desde una computadora conectada a la red de Sirio Telecomunicaciones.
-
-Servidor DNS utilizado:
+Las mediciones se realizaron mediante la conexión de Sirio Telecomunicaciones.
 
 | Parámetro | Resultado |
 |---|---|
-| Servidor | ns1.sirio.com.bo |
-| Dirección IPv4 | 160.20.225.14 |
-| Proveedor | Sirio Telecomunicaciones |
+| Servidor DNS | ns1.sirio.com.bo |
+| Dirección IP | 160.20.225.14 |
+| Herramientas | nslookup, Resolve-DnsName y ping |
 
-Se consultaron los registros A, NS y MX de cuatro dominios. Para los dominios seleccionados también se consultaron registros AAAA, SOA y TXT.
+### Resultados de consultas DNS
 
-Posteriormente se realizaron pruebas de conectividad mediante el comando `ping`, utilizando cinco paquetes por destino.
+| Dominio | Resultado principal |
+|---|---|
+| impuestos.bo | Dominio inexistente según Sirio y Google DNS; Cloudflare presentó tiempo de espera agotado |
+| umsa.bo | A: 200.7.161.56; AAAA: 2801:104:dc:a161::a56 |
+| entel.bo | No se obtuvo dirección IPv4 en la consulta realizada |
+| www.entel.bo | A: 190.129.60.166 |
+| farmacorp.com | A: 23.227.38.65 |
 
-### 3.13. Consultas DNS de impuestos.bo
+Para `umsa.bo` también se identificaron servidores NS (`marte.umsa.bo` y `jupiter.umsa.bo`), registros MX de Google y registros TXT de verificación y configuración SPF.
 
-Las consultas A, NS y MX de `impuestos.bo` realizadas mediante el DNS de Sirio devolvieron el resultado:
+Para `entel.bo` se identificaron servidores NS (`ns.entelnet.bo` y `ns2.entelnet.bo`) y un servidor MX de Microsoft.
 
-`Non-existent domain`
+### Resultados de ping
 
-Se realizaron consultas adicionales utilizando DNS públicos:
+Se realizaron pruebas con cinco paquetes por destino.
 
-| Servidor DNS | Dirección | Resultado |
+| Dominio | IP | Enviados | Recibidos | Pérdida | Promedio |
+|---|---|---:|---:|---:|---:|
+| umsa.bo | 200.7.161.56 | 5 | 5 | 0 % | 21 ms |
+| www.entel.bo | 190.129.60.166 | 5 | 5 | 0 % | 14 ms |
+| farmacorp.com | 23.227.38.65 | 5 | 5 | 0 % | 84 ms |
+| entel.bo | No obtenida | — | — | — | No medido |
+| impuestos.bo | No resuelto | — | — | — | No medido |
+
+**Análisis:** Los dominios UMSA, www.entel.bo y Farmacorp respondieron sin pérdida de paquetes. El menor tiempo promedio fue el de `www.entel.bo`, con 14 ms, mientras que `farmacorp.com` presentó 84 ms.
+
+El dominio principal `entel.bo` no presentó una dirección IPv4 en la consulta realizada, pero su subdominio `www.entel.bo` sí resolvió correctamente. Esto demuestra que un dominio y su subdominio pueden tener configuraciones DNS diferentes.
+
+El TTL DNS indica el tiempo de almacenamiento en caché de un registro, mientras que el TTL IP limita la cantidad de saltos que puede realizar un paquete.
+
+**Conclusión:** Las consultas DNS permitieron identificar registros de los dominios y las pruebas de ping mostraron diferencias en los tiempos de respuesta y la conectividad.
+
+## 3.5. EJERCICIO 5 — Plataformas digitales y redes CDN
+
+Se investigó la presencia de plataformas digitales y proveedores de distribución de contenido en las redes de ENTEL (AS6568) y Sirio (AS267685).
+
+### Plataformas digitales
+
+| Plataforma | ENTEL | Sirio |
 |---|---|---|
-| Sirio | 160.20.225.14 | Non-existent domain |
-| Cloudflare | 1.1.1.1 | DNS request timed out |
-| Google | 8.8.8.8 | Non-existent domain |
+| Netflix | Caché no verificable | No verificable |
+| YouTube / Google | Caché no verificable | No verificable |
+| TikTok | No verificable | No verificable |
+| Facebook / Meta | Aparece en un listado de redes relacionadas con Meta, pero sin confirmación de caché local | No verificable |
 
-La respuesta de Cloudflare fue un tiempo de espera agotado, por lo que no se considera una respuesta NXDOMAIN.
+La información pública consultada no permite confirmar que estas plataformas tengan cachés instaladas dentro de las redes de ENTEL o Sirio.
 
-La coincidencia entre Sirio y Google indica que ambos resolvers informaron que el dominio no existe en DNS durante las pruebas realizadas.
+### Proveedores CDN
 
-### 3.14. Consultas DNS de umsa.bo
+| Proveedor | ASN de referencia | Característica |
+|---|---:|---|
+| Cloudflare | AS13335 | CDN global, caché y seguridad web |
+| Fastly | AS54113 | Distribución de contenido mediante infraestructura de borde |
+| Akamai | AS20940 y AS16625 | Red distribuida para acelerar contenido y aplicaciones |
 
-**Registro A**
+### Análisis
 
-| Parámetro | Resultado |
-|---|---|
-| Dominio | umsa.bo |
-| Dirección IPv4 | 200.7.161.56 |
+La presencia de un proveedor CDN en un ASN, una dirección IP o un punto de intercambio no demuestra que exista una caché dentro de un ISP específico.
 
-**Registros NS**
+Para confirmar una caché local se necesita documentación del proveedor de contenido, identificación del operador anfitrión, ubicación del nodo y evidencia técnica de que el tráfico se entrega desde esa infraestructura.
 
-| Servidor de nombres |
-|---|
-| marte.umsa.bo |
-| jupiter.umsa.bo |
+**Conclusión:** Bolivia cuenta con infraestructura de distribución de contenido, pero no se encontró evidencia pública suficiente para confirmar cachés específicas de Netflix, Google, TikTok o Meta dentro de ENTEL y Sirio.
 
-**Registros MX**
+# 4. OBSERVACIONES GENERALES
 
-| Prioridad | Servidor de correo |
-|---:|---|
-| 1 | aspmx.l.google.com |
-| 5 | alt1.aspmx.l.google.com |
-| 5 | alt2.aspmx.l.google.com |
-| 10 | alt3.aspmx.l.google.com |
-| 10 | alt4.aspmx.l.google.com |
+1. Bolivia depende de enlaces terrestres internacionales y conexiones regionales con sistemas de cables submarinos.
+2. Los ASN permiten identificar operadores y plataformas dentro del sistema global de enrutamiento.
+3. BGP y PeeringDB permiten analizar relaciones entre redes, pero no demuestran por sí solos contratos comerciales o rutas físicas.
+4. Las consultas DNS y las pruebas de ping permiten estudiar la resolución de nombres, la latencia y la pérdida de paquetes.
+5. La presencia de CDN en Bolivia no significa que todos los operadores tengan cachés propias de las plataformas digitales.
 
-**Registro AAAA**
+# 5. CONCLUSIONES GENERALES
 
-`2801:104:dc:a161::a56`
+1. Se identificaron enlaces terrestres y sistemas de cables submarinos relacionados con la conectividad internacional de Bolivia.
+2. Se reconocieron los ASN de operadores nacionales y plataformas digitales, comprendiendo su función en el enrutamiento de Internet.
+3. El análisis de ENTEL permitió observar vecinos BGP, puntos de intercambio y prefijos anunciados mediante herramientas especializadas.
+4. Las pruebas DNS y ping mostraron diferencias en la resolución de dominios y los tiempos de respuesta de los destinos analizados.
+5. El estudio de CDN permitió comprender la importancia de distribuir contenido cerca de los usuarios, aunque no se pudo confirmar la instalación de cachés específicas dentro de ENTEL o Sirio.
 
-**Registro SOA**
+En conjunto, el laboratorio permitió comprender cómo la infraestructura física, el enrutamiento, la interconexión entre operadores y las redes CDN contribuyen al funcionamiento de Internet en Bolivia.
 
-| Parámetro | Resultado |
-|---|---|
-| Servidor primario | marte.umsa.bo |
-| Correo administrativo | admdns.umsa.bo |
-| Serial | 2022032371 |
-| Refresh | 3600 segundos |
-| Retry | 1800 segundos |
-| Expire | 604800 segundos |
-| TTL predeterminado | 86400 segundos |
+# 6. FUENTES DE CONSULTA
 
-**Registros TXT**
-
-Se identificaron cuatro registros TXT relacionados con:
-
-- Verificación de dominio de Google.
-- Política SPF para correo electrónico.
-- Verificación de dominio de GlobalSign.
-- Una segunda verificación de Google.
-
-La política SPF observada fue:
-
-`v=spf1 a mx ip4:200.7.160.201 include:spf.mandrillapp.com include:_spf.google.com -all`
-
-La política SPF permite especificar qué servidores están autorizados para enviar correo electrónico en nombre del dominio.
-
-### 3.15. Consultas DNS de entel.bo
-
-**Registro A**
-
-La consulta no mostró una dirección IPv4 para el dominio raíz `entel.bo`.
-
-**Registros NS**
-
-| Servidor de nombres |
-|---|
-| ns.entelnet.bo |
-| ns2.entelnet.bo |
-
-**Registro MX**
-
-| Prioridad | Servidor de correo |
-|---:|---|
-| 0 | entel-bo.mail.protection.outlook.com |
-
-**Registro AAAA**
-
-La consulta no mostró una dirección IPv6 para el dominio raíz.
-
-**Registro SOA**
-
-| Parámetro | Resultado |
-|---|---|
-| Servidor primario | ns.entelnet.bo |
-| Correo administrativo | root.entel.bo |
-| Serial | 2016101665 |
-| Refresh | 3600 segundos |
-| Retry | 600 segundos |
-| Expire | 604800 segundos |
-| TTL predeterminado | 10800 segundos |
-
-**Registro TXT**
-
-`v=spf1 include:spf.protection.outlook.com -all`
-
-Este registro muestra una política SPF que incluye la infraestructura de protección de correo de Microsoft.
-
-### 3.16. Comprobación del subdominio www.entel.bo
-
-Aunque el dominio raíz `entel.bo` no mostró un registro A, se consultó el subdominio `www.entel.bo`.
-
-| Parámetro | Resultado |
-|---|---|
-| Dominio | www.entel.bo |
-| Dirección IPv4 | 190.129.60.166 |
-| Registro AAAA | Sin dirección IPv6 mostrada |
-
-El subdominio permitió realizar una prueba de conectividad mediante ping.
-
-### 3.17. Consultas DNS de farmacorp.com
-
-**Registro A**
-
-| Parámetro | Resultado |
-|---|---|
-| Dominio | farmacorp.com |
-| Dirección IPv4 | 23.227.38.65 |
-
-**Registros NS**
-
-| Servidor de nombres |
-|---|
-| ns1-09.azure-dns.com |
-| ns2-09.azure-dns.net |
-| ns3-09.azure-dns.org |
-| ns4-09.azure-dns.info |
-
-**Registro MX**
-
-| Prioridad | Servidor de correo |
-|---:|---|
-| 0 | farmacorp-com.mail.protection.outlook.com |
-
-La información DNS muestra el uso de servidores de nombres de Azure DNS y un servidor de correo asociado a la infraestructura de Microsoft.
-
-### 3.18. Comparación de TTL DNS
-
-Mediante PowerShell y el comando `Resolve-DnsName` se obtuvieron los siguientes valores:
-
-| Dominio | Tipo de registro | TTL observado | Dirección IPv4 |
-|---|---|---:|---|
-| umsa.bo | A | 2921 segundos | 200.7.161.56 |
-| farmacorp.com | A | 2652 segundos | 23.227.38.65 |
-
-El TTL (Time To Live) indica durante cuánto tiempo puede conservarse una respuesta DNS en caché antes de necesitar una nueva consulta. Los valores observados pueden variar con el tiempo.
-
-### 3.19. Mediciones de latencia
-
-Se realizaron pruebas de ping utilizando cinco paquetes de 32 bytes desde la conexión de Sirio Telecomunicaciones.
-
-**Resultados obtenidos**
-
-| Dominio | Dirección IP | Paquetes enviados | Recibidos | Pérdida | RTT mínimo | RTT máximo | RTT medio |
-|---|---|---:|---:|---:|---:|---:|---:|
-| umsa.bo | 200.7.161.56 | 5 | 5 | 0 % | 5 ms | 28 ms | 21 ms |
-| www.entel.bo | 190.129.60.166 | 5 | 5 | 0 % | 10 ms | 28 ms | 14 ms |
-| farmacorp.com | 23.227.38.65 | 5 | 5 | 0 % | 59 ms | 130 ms | 84 ms |
-
-**Resultado de entel.bo:** La prueba de ping al dominio raíz no pudo realizarse porque el nombre de host no se resolvió. Se utilizó `www.entel.bo` para comprobar el servicio web mediante su dirección IPv4.
-
-### 3.20. Análisis de las mediciones
-
-Los resultados muestran diferencias de latencia entre los destinos consultados.
-
-- `umsa.bo` presentó una latencia media de 21 ms y no registró pérdida de paquetes.
-- `www.entel.bo` presentó una latencia media de 14 ms y tampoco registró pérdida.
-- `farmacorp.com` presentó una latencia media de 84 ms, con una diferencia considerable entre el tiempo mínimo y máximo.
-
-Estas diferencias pueden estar relacionadas con las rutas de enrutamiento, la ubicación de los servidores, la utilización de CDN, los puntos de interconexión y las condiciones de la red durante las pruebas.
-
-Las mediciones de ping representan tiempos de respuesta ICMP y no necesariamente reflejan el tiempo de carga de una página web.
-
-### 3.21. ¿El DNS permite identificar el país donde está alojado un servidor?
-
-No. Las consultas DNS permiten obtener direcciones IP y otros registros asociados a un dominio, pero no determinan directamente la ubicación física del servidor.
-
-Para investigar la ubicación se pueden utilizar bases de datos de geolocalización IP y registros de los operadores. Sin embargo, estos datos son aproximados y pueden verse afectados por el uso de CDN, proxies, balanceadores de carga y direcciones anycast.
-
----
-
-# Ejercicio 5. CDN y redes de distribución de contenido
-
-**Estado: pendiente de desarrollo.**
-
-En este apartado se analizarán las redes de distribución de contenido y su relación con los proveedores de Internet en Bolivia.
-
-Se investigarán las plataformas Netflix, YouTube, TikTok y Facebook, así como las redes Cloudflare, Fastly y Akamai.
-
-Se diferenciará entre presencia en un punto de intercambio de tráfico, relación BGP observada y existencia de cachés locales confirmadas mediante fuentes específicas.
-
-Los resultados, tablas y conclusiones de este ejercicio se incorporarán una vez finalizada la investigación.
-
----
-
-## 4. Observaciones generales
-
-1. La conectividad internacional de Bolivia depende de infraestructura terrestre y de conexiones con sistemas de cable submarino ubicados en países vecinos.
-2. Los sistemas autónomos permiten identificar las redes que participan en el intercambio de rutas de Internet.
-3. Las relaciones BGP y la presencia en IXP proporcionan información sobre interconexión, pero no demuestran por sí solas contratos comerciales ni recorridos físicos.
-4. Las consultas DNS permiten analizar la configuración de los dominios, mientras que las pruebas de ping permiten observar tiempos de respuesta y pérdida de paquetes.
-5. La presencia de una dirección IP o de una red CDN no permite determinar por sí sola la ubicación física de un servidor o una caché.
-
-## 5. Conclusiones
-
-**Pendientes de completar después del ejercicio 5.**
-
-## 6. Fuentes de consulta
-
-- [ATT Bolivia](https://www.att.gob.bo/)
-- [LACNIC](https://www.lacnic.net/)
-- [LACNIC RDAP](https://rdap.lacnic.net/rdap/)
-- [BGP.Tools](https://bgp.tools/)
-- [PeeringDB](https://www.peeringdb.com/)
-- [RIPEstat](https://stat.ripe.net/)
-- [RIPE NCC BGPlay](https://stat.ripe.net/widget/bgplay)
-- [Cloudflare DNS](https://1.1.1.1/)
-- [Google Public DNS](https://dns.google/)
-- [Microsoft Learn — Resolve-DnsName](https://learn.microsoft.com/powershell/module/dnsclient/resolve-dnsname)
-
----
-
-**Nota:** Los resultados corresponden a las consultas y mediciones realizadas desde la conexión de Sirio Telecomunicaciones. Los valores de DNS y latencia pueden variar según el momento de la consulta, el servidor utilizado y las condiciones de la red.
+1. ATT — https://www.att.gob.bo/
+2. LACNIC RDAP — https://rdap.lacnic.net/
+3. BGP.Tools — https://bgp.tools/
+4. PeeringDB — https://www.peeringdb.com/
+5. RIPEstat — https://stat.ripe.net/
+6. Cloudflare — https://www.cloudflare.com/
+7. Fastly — https://www.fastly.com/
+8. Akamai — https://www.akamai.com/
+9. Netflix Open Connect — https://openconnect.netflix.com/
+10. Internet Society Pulse — https://pulse.internetsociety.org/
